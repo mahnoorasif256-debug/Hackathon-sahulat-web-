@@ -13,8 +13,6 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Copies frontend/assets into dist/frontend/assets so root-relative URLs like
-      // "/frontend/assets/images/..." resolve cleanly in production builds.
       {
         name: 'serve-and-copy-frontend-assets',
         configureServer(server) {
@@ -30,7 +28,11 @@ export default defineConfig(() => {
           server.middlewares.use('/frontend/assets', (req, res, next) => {
             const cleanUrl = decodeURIComponent((req.url || '/').split('?')[0]);
             const filePath = path.resolve(frontendAssets, '.' + cleanUrl);
-            if (!filePath.startsWith(frontendAssets) || !fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
+            if (
+              !filePath.startsWith(frontendAssets) ||
+              !fs.existsSync(filePath) ||
+              fs.statSync(filePath).isDirectory()
+            ) {
               return next();
             }
             const ext = path.extname(filePath).toLowerCase();
@@ -44,7 +46,7 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-       const distDir = path.resolve(__dirname, 'dist');
+          const distDir = path.resolve(process.cwd(), 'dist');
           const frontendAssets = path.resolve(__dirname, 'assets');
           const distAssets = path.resolve(distDir, 'frontend', 'assets');
           if (fs.existsSync(distDir) && fs.existsSync(frontendAssets)) {
@@ -53,11 +55,10 @@ export default defineConfig(() => {
         },
       },
     ],
-   build: {
-  outDir: path.resolve(__dirname, 'dist'),
-  emptyOutDir: true,
-},
-
+    build: {
+      outDir: path.resolve(process.cwd(), 'dist'),
+      emptyOutDir: true,
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '..'),

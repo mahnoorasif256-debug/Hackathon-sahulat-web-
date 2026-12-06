@@ -1,9 +1,33 @@
 import axios from 'axios';
 
-let inMemoryAuthToken = null;
+const AUTH_TOKEN_STORAGE_KEY = 'sahulat_auth_token';
+
+function readStoredToken() {
+  try {
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      return window.sessionStorage.getItem(AUTH_TOKEN_STORAGE_KEY) || null;
+    }
+  } catch {
+    // ignore storage access restrictions
+  }
+  return null;
+}
+
+let inMemoryAuthToken = readStoredToken();
 
 export function setApiAuthToken(token) {
-  inMemoryAuthToken = token;
+  inMemoryAuthToken = token || null;
+  try {
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      if (token) {
+        window.sessionStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
+      } else {
+        window.sessionStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
+      }
+    }
+  } catch {
+    // ignore storage access restrictions
+  }
 }
 
 export function getApiAuthToken() {
