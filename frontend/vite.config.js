@@ -44,7 +44,7 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(__dirname, '../dist');
+       const distDir = path.resolve(__dirname, 'dist');
           const frontendAssets = path.resolve(__dirname, 'assets');
           const distAssets = path.resolve(distDir, 'frontend', 'assets');
           if (fs.existsSync(distDir) && fs.existsSync(frontendAssets)) {
@@ -53,10 +53,11 @@ export default defineConfig(() => {
         },
       },
     ],
-    build: {
-      outDir: path.resolve(__dirname, '../dist'),
-      emptyOutDir: true,
-    },
+   build: {
+  outDir: path.resolve(__dirname, 'dist'),
+  emptyOutDir: true,
+},
+
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '..'),
