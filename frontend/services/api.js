@@ -10,8 +10,19 @@ export function getApiAuthToken() {
   return inMemoryAuthToken;
 }
 
+const envApiOrigin =
+  typeof import.meta !== 'undefined' && import.meta.env?.VITE_API_URL
+    ? String(import.meta.env.VITE_API_URL).trim().replace(/\/+$/, '')
+    : '';
+
+export const API_BASE_URL = envApiOrigin
+  ? envApiOrigin.endsWith('/api')
+    ? envApiOrigin
+    : `${envApiOrigin}/api`
+  : '/api';
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: API_BASE_URL,
   withCredentials: true,
   headers: {
     'X-Requested-With': 'XMLHttpRequest',

@@ -106,12 +106,6 @@ Sahulat is a full-stack Pakistani everyday services super-app built on the MERN 
 - `GET /api/admin/providers` — List all provider applications
 - `GET /api/admin/export-csv` — Export bookings CSV
 
-## Local Setup
-
-1. Install dependencies: `npm install`
-2. Copy `.env.example` to `.env` and optionally configure `MONGODB_URI`, `ADMIN_INVITE_CODE`, and `CLOUDINARY_*`. (If `MONGODB_URI` is left blank, Sahulat automatically starts an embedded MongoDB instance and seeds the Sahulat Data Pack.)
-3. Start development server on port 3000: `npm run dev`
-4. Build for production: `npm run build`
 
 ## AI Tools Declaration
 
