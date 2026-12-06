@@ -21,9 +21,10 @@ import {
 } from '../utils/formatters.js';
 import { DashboardShell } from '../components/DashboardShell.jsx';
 import { BookingStatusTag, VerificationTag } from '../components/StatusBadge.jsx';
+import { BookingChatPanel } from '../components/BookingChatPanel.jsx';
 
 export function AdminPortal() {
-  const { latestSocketTick } = useAuth();
+  const { user, latestSocketTick } = useAuth();
   const [activeTab, setActiveTab] = useState('overview');
   const [analytics, setAnalytics] = useState(null);
   const [providers, setProviders] = useState([]);
@@ -562,6 +563,12 @@ export function AdminPortal() {
                       </span>
                     </div>
                     <div className="flex justify-between">
+                      <span className="text-slate-500">Provider</span>
+                      <span className="font-medium text-slate-900">
+                        {selectedBooking.provider?.businessName || 'Unassigned'}
+                      </span>
+                    </div>
+                    <div className="flex justify-between">
                       <span className="text-slate-500">Area</span>
                       <span className="text-slate-800">{selectedBooking.area}</span>
                     </div>
@@ -572,6 +579,8 @@ export function AdminPortal() {
                       </span>
                     </div>
                   </div>
+
+                  <BookingChatPanel booking={selectedBooking} currentUser={user} />
 
                   <div className="pt-2 border-t border-slate-100">
                     <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">

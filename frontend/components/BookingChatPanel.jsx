@@ -110,6 +110,8 @@ export function BookingChatPanel({ booking, currentUser }) {
   const counterpartLabel =
     currentUser?.role === 'Customer'
       ? booking.provider?.businessName || 'Assigned Provider'
+      : currentUser?.role === 'Admin'
+      ? `${booking.customer?.name || 'Customer'} & ${booking.provider?.businessName || 'Provider'}`
       : booking.customer?.name || 'Customer';
 
   return (
