@@ -1,3 +1,4 @@
+import { BookingChatPanel } from '../components/BookingChatPanel.jsx';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   CalendarCheck,
@@ -578,6 +579,7 @@ export function CustomerPortal() {
                     )}
 
                   <div className="pt-2 border-t border-slate-100">
+                  <BookingChatPanel booking={selectedBooking} currentUser={user} />
                     <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
                       Immutable Status History
                     </h4>

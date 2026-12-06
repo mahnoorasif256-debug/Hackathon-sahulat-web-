@@ -28,6 +28,7 @@ import bookingRoutes from './routes/bookingRoutes.js';
 import paymentRoutes from './routes/paymentRoutes.js';
 import notificationRoutes from './routes/notificationRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
+import chatRoutes from './routes/chatRoutes.js';
 
 const isServerless = Boolean(
   process.env.VERCEL ||
@@ -80,7 +81,7 @@ function applyCorsHeaders(req, res) {
     res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
     res.setHeader(
       'Access-Control-Allow-Headers',
-      'Content-Type, Authorization, X-Requested-With, Cache-Control, Pragma'
+      'Content-Type, Authorization, X-Requested-With, Cache-Control, Pragma, Idempotency-Key'
     );
   }
 }
@@ -116,6 +117,14 @@ app.use(
   cors({
     origin: buildCorsOriginOption(),
     credentials: true,
+    allowedHeaders: [
+      'Content-Type',
+      'Authorization',
+      'X-Requested-With',
+      'Cache-Control',
+      'Pragma',
+      'Idempotency-Key',
+    ],
   })
 );
 app.use(cookieParser());
@@ -165,6 +174,7 @@ app.use('/api/bookings', bookingRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/chat', chatRoutes);
 
 if (isServerless || process.env.STANDALONE_BACKEND === 'true') {
   app.get('/', (_req, res) => {

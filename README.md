@@ -1,3 +1,8 @@
+#  ADMIN CREDENTIALS  LOGIN ADMIN #
+
+Email = mahnoorasif297@gmail.com
+passowrd = Demopass123
+
 # Sahulat — Pakistani Everyday Services Platform (MERN + Socket.IO)
 
 Sahulat is a full-stack Pakistani everyday services super-app built on the MERN stack (MongoDB, Express.js, React, Node.js) with JWT-authenticated Socket.IO real-time updates, Multer + Cloudinary document verification, and idempotent Sahulat Wallet payments.

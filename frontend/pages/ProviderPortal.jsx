@@ -1,3 +1,4 @@
+import { BookingChatPanel } from '../components/BookingChatPanel.jsx';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Briefcase,
@@ -30,7 +31,7 @@ const NEXT_STATUS_MAP = {
 };
 
 export function ProviderPortal() {
-  const { latestSocketTick, setProviderProfile } = useAuth();
+  const { user, latestSocketTick, setProviderProfile } = useAuth();
   const [activeTab, setActiveTab] = useState('jobs');
   const [profile, setProfile] = useState(null);
   const [bookings, setBookings] = useState([]);
@@ -489,6 +490,7 @@ export function ProviderPortal() {
                   )}
 
                   <div className="pt-2 border-t border-slate-100">
+                  <BookingChatPanel booking={selectedBooking} currentUser={user} />
                     <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
                       Immutable Status History
                     </h4>
