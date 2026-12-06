@@ -41,6 +41,7 @@ export function ProviderPortal() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState(null);
+  const [queueHint, setQueueHint] = useState(null);
 
   const [businessName, setBusinessName] = useState('');
   const [category, setCategory] = useState('Home Maintenance');
@@ -77,6 +78,7 @@ export function ProviderPortal() {
 
       const list = bookRes.data.bookings || [];
       setBookings(list);
+      setQueueHint(bookRes.data.queueHint || null);
       setSelectedId((prev) =>
         list.some((b) => b._id === prev) ? prev : list[0]?._id || ''
       );
@@ -331,7 +333,7 @@ export function ProviderPortal() {
                   Loading job queue...
                 </div>
               ) : bookings.length === 0 ? (
-                <div className="p-10 text-center text-xs text-slate-500 space-y-1">
+                <div className="p-10 text-center text-xs text-slate-500 space-y-2">
                   <p>
                     No jobs currently in this queue for{' '}
                     <span className="font-semibold text-slate-700">
@@ -347,6 +349,20 @@ export function ProviderPortal() {
                     </span>
                     .
                   </p>
+                  {queueHint?.otherOpenByCategory?.length > 0 && (
+                    <p className="text-amber-700 font-medium pt-1">
+                      Open unassigned bookings currently exist in:{' '}
+                      {queueHint.otherOpenByCategory
+                        .map((item) => `${item.category} (${item.count})`)
+                        .join(', ')}
+                      . Change your Service Category under Verification &amp; Docs if you cover that service.
+                    </p>
+                  )}
+                  {queueHint?.assignedElsewhereInCategory > 0 && (
+                    <p className="text-amber-700 font-medium pt-1">
+                      {queueHint.assignedElsewhereInCategory} booking(s) in {profile?.category} were assigned directly to another specific provider instead of Auto-assign.
+                    </p>
+                  )}
                 </div>
               ) : (
                 <div className="overflow-x-auto">
